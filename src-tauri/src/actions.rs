@@ -457,8 +457,14 @@ impl ShortcutAction for TranscribeAction {
         match settings.overlay_style {
             OverlayStyle::Live if model_supports_streaming => utils::show_streaming_overlay(app),
             OverlayStyle::Live | OverlayStyle::Minimal => show_recording_overlay(app),
-            OverlayStyle::None => {} // show_overlay_state no-ops on None anyway
+            OverlayStyle::None => show_recording_overlay(app), // Pauses correction notices.
         }
+        // Finalize the previous edit before the next dictation starts.
+        #[cfg(target_os = "macos")]
+        if let Some(capture) = app.try_state::<crate::dictionary_capture::CaptureManager>() {
+            capture.check_now();
+        }
+
         // Everything above runs before capture can begin, so each span here is
         // added keypress->capture latency.
         debug!(

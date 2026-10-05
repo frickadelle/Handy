@@ -16,7 +16,8 @@
     "postProcessing": "Postprocessament",
     "history": "Historial",
     "debug": "Depuració",
-    "about": "Quant a"
+    "about": "Quant a",
+    "dictionary": "Dictionary"
   },
   "onboarding": {
     "subtitle": "Per començar, trieu un model de transcripció",
@@ -407,6 +408,19 @@
           "simplified": "Simplificat",
           "traditional": "Tradicional"
         }
+      },
+      "dictionary": {
+        "toggleLabel": "Dictionary",
+        "toggleDescription": "Learn close matches to your known vocabulary automatically. Review uncertain corrections before they apply.",
+        "title": "Dictionary entries",
+        "description": "Automatic corrections apply in matching context. Corrections you approve apply every time.",
+        "wrongPlaceholder": "Misheard",
+        "rightPlaceholder": "Correct",
+        "add": "Add",
+        "remove": "Remove {{wrong}} → {{right}}",
+        "duplicate": "An entry for \"{{wrong}}\" already exists",
+        "captureLabel": "Learn from edits (macOS)",
+        "captureDescription": "After Handy pastes, it briefly watches nearby text. Clear matches to vocabulary you taught Handy are learned automatically with Undo; uncertain pairs wait for your approval. Only correction pairs and a few context words are stored locally."
       }
     },
     "postProcessing": {
@@ -477,7 +491,17 @@
       "retranscribe": "Torneu a transcriure",
       "retranscribeError": "No s'ha pogut tornar a transcriure. Torneu-ho a provar.",
       "transcribing": "S'està transcrivint...",
-      "transcriptionFailed": "La transcripció ha fallat. Podeu tornar a transcriure amb la icona de reintent."
+      "transcriptionFailed": "La transcripció ha fallat. Podeu tornar a transcriure amb la icona de reintent.",
+      "dictionary": {
+        "editTitle": "Correct transcription",
+        "saveEdit": "Learn from correction",
+        "cancelEdit": "Cancel",
+        "nothingLearned": "No new suggestions from this edit",
+        "added": "Suggested: {{wrong}} → {{right}}",
+        "undo": "Ignore",
+        "alreadyKnown": "Already reviewed or suggested: {{wrong}} → {{right}}",
+        "autoAdded": "Learned: {{wrong}} → {{right}}"
+      }
     },
     "debug": {
       "title": "Depuració",
@@ -645,6 +669,36 @@
           "details": "La transcripció local de veu a text del Handy es basa en el transcribe.cpp i el ggml. Gràcies a la gran feina de Georgi Gerganov i dels col·laboradors."
         }
       }
+    },
+    "dictionary": {
+      "learningGroup": "Learning",
+      "entriesGroup": "Your corrections ({{count}})",
+      "search": "Search entries",
+      "empty": "No corrections yet. Teach Handy a word, review a suggestion, or add your own.",
+      "noMatch": "No entries match your search",
+      "source": {
+        "manual": "Manual",
+        "history": "History",
+        "capture": "Captured"
+      },
+      "edit": "Edit",
+      "save": "Save",
+      "cancel": "Cancel",
+      "active": "Active",
+      "seen": "seen {{count}}×",
+      "addTitle": "Add a correction",
+      "suggestedGroup": "Suggested ({{count}})",
+      "suggestedDescription": "These edits are less certain. Choose Always replace only if this correction should apply every time.",
+      "noSuggestions": "No suggestions to review.",
+      "approve": "Always replace",
+      "ignore": "Ignore",
+      "ignoredGroup": "Ignored ({{count}})",
+      "ignoredDescription": "These pairs stay off and will not be suggested again. You can still choose Always replace.",
+      "actionError": "Could not update the Dictionary. Please try again.",
+      "review": "Review",
+      "automatic": "Automatic",
+      "automaticHint": "Learned from known vocabulary. Applies only near matching context.",
+      "autoUndo": "Undo"
     }
   },
   "footer": {
@@ -711,7 +765,14 @@
   },
   "overlay": {
     "transcribing": "S'està transcrivint...",
-    "processing": "S'està processant..."
+    "processing": "S'està processant...",
+    "correctionQuestion": "Always replace {{wrong}} with {{right}}?",
+    "correctionNext": "Next",
+    "correctionRemaining": "{{count}} more",
+    "learned": "Suggested: {{wrong}} → {{right}}",
+    "undo": "Ignore",
+    "autoLearned": "Learned: {{wrong}} → {{right}}",
+    "autoUndo": "Undo"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} pot estar blocant 1 drecera",

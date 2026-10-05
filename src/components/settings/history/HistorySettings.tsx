@@ -1,7 +1,15 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { readFile } from "@tauri-apps/plugin-fs";
-import { Check, Copy, FolderOpen, RotateCcw, Star, Trash2 } from "lucide-react";
+import {
+  Check,
+  Copy,
+  FolderOpen,
+  Pencil,
+  RotateCcw,
+  Star,
+  Trash2,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import {
@@ -11,6 +19,7 @@ import {
   type HistoryUpdatePayload,
 } from "@/bindings";
 import { useOsType } from "@/hooks/useOsType";
+import { useSettings } from "@/hooks/useSettings";
 import { formatDateTime } from "@/utils/dateFormat";
 import { AudioPlayer, AudioPlayerGroup } from "../../ui/AudioPlayer";
 import { Button } from "../../ui/Button";
@@ -251,7 +260,11 @@ export const HistorySettings: React.FC = () => {
                 key={entry.id}
                 entry={entry}
                 onToggleSaved={() => toggleSaved(entry.id)}
-                onCopyText={() => copyToClipboard(entry.transcription_text)}
+                onCopyText={() =>
+                  copyToClipboard(
+                    entry.post_processed_text ?? entry.transcription_text,
+                  )
+                }
                 getAudioUrl={getAudioUrl}
                 deleteAudio={deleteAudioEntry}
                 retryTranscription={retryHistoryEntry}
@@ -305,10 +318,49 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
   retryTranscription,
 }) => {
   const { t, i18n } = useTranslation();
+  const { getSetting } = useSettings();
   const [showCopied, setShowCopied] = useState(false);
   const [retrying, setRetrying] = useState(false);
 
   const hasTranscription = entry.transcription_text.trim().length > 0;
+
+  // --- Dictionary: edit this entry and learn corrections from the edit ---
+  const dictionaryEnabled = Boolean(
+    getSetting("experimental_enabled") && getSetting("dictionary_enabled"),
+  );
+  // Diff against what Handy actually pasted (post-processed when it exists),
+  // not the raw transcription — otherwise applied corrections re-learn.
+  const pastedText = entry.post_processed_text ?? entry.transcription_text;
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState("");
+
+  const startEdit = () => {
+    setDraft(pastedText);
+    setEditing(true);
+  };
+
+  const saveEdit = async () => {
+    setEditing(false);
+    if (draft.trim() === pastedText.trim()) {
+      return;
+    }
+    try {
+      // The backend diffs, applies the learn gates, and stores what passes.
+      // Clear matches to trusted vocabulary learn automatically; other pairs
+      // wait for approval in Dictionary.
+      const result = await commands.learnDictionaryFromEdit(pastedText, draft);
+      if (result.status !== "ok") {
+        console.error("Failed to learn from edit:", result.error);
+        return;
+      }
+      const { added, known } = result.data;
+      if (added.length === 0 && known.length === 0) {
+        toast.info(t("settings.history.dictionary.nothingLearned"));
+      }
+    } catch (error) {
+      console.error("Failed to learn from edit:", error);
+    }
+  };
 
   const handleLoadAudio = useCallback(
     () => getAudioUrl(entry.file_name),
@@ -385,6 +437,16 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
               fill={entry.saved ? "currentColor" : "none"}
             />
           </IconButton>
+          {dictionaryEnabled && (
+            <IconButton
+              onClick={editing ? saveEdit : startEdit}
+              disabled={!hasTranscription || retrying}
+              active={editing}
+              title={t("settings.history.dictionary.editTitle")}
+            >
+              <Pencil width={16} height={16} />
+            </IconButton>
+          )}
           <IconButton
             onClick={handleRetranscribe}
             disabled={retrying}
@@ -410,34 +472,59 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
         </div>
       </div>
 
-      <p
-        className={`italic text-sm pb-2 ${
-          retrying
-            ? ""
-            : hasTranscription
-              ? "text-text/90 select-text cursor-text whitespace-pre-wrap break-words"
-              : "text-text/40"
-        }`}
-        style={
-          retrying
-            ? { animation: "transcribe-pulse 3s ease-in-out infinite" }
-            : undefined
-        }
-      >
-        {retrying && (
-          <style>{`
+      {editing && (
+        <div className="flex flex-col gap-2">
+          <textarea
+            className="text-sm w-full min-h-24 p-2 rounded-md border border-mid-gray/30 bg-transparent text-text/90"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            autoFocus
+          />
+          <div className="flex gap-2">
+            <Button onClick={saveEdit} variant="primary" size="sm">
+              {t("settings.history.dictionary.saveEdit")}
+            </Button>
+            <Button
+              onClick={() => setEditing(false)}
+              variant="secondary"
+              size="sm"
+            >
+              {t("settings.history.dictionary.cancelEdit")}
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {!editing && (
+        <p
+          className={`italic text-sm pb-2 ${
+            retrying
+              ? ""
+              : hasTranscription
+                ? "text-text/90 select-text cursor-text whitespace-pre-wrap break-words"
+                : "text-text/40"
+          }`}
+          style={
+            retrying
+              ? { animation: "transcribe-pulse 3s ease-in-out infinite" }
+              : undefined
+          }
+        >
+          {retrying && (
+            <style>{`
             @keyframes transcribe-pulse {
               0%, 100% { color: color-mix(in srgb, var(--color-text) 40%, transparent); }
               50% { color: color-mix(in srgb, var(--color-text) 90%, transparent); }
             }
           `}</style>
-        )}
-        {retrying
-          ? t("settings.history.transcribing")
-          : hasTranscription
-            ? entry.transcription_text
-            : t("settings.history.transcriptionFailed")}
-      </p>
+          )}
+          {retrying
+            ? t("settings.history.transcribing")
+            : hasTranscription
+              ? pastedText
+              : t("settings.history.transcriptionFailed")}
+        </p>
+      )}
 
       <AudioPlayer onLoadRequest={handleLoadAudio} className="w-full" />
     </div>

@@ -1819,6 +1819,20 @@ fn post_process_transcription_text(
             raw
         };
 
+        // Exact, locally learned corrections follow Custom Words so fuzzy
+        // matching cannot undo an explicit correction. The manager compiles
+        // this snapshot after writes; inference never reads SQLite here.
+        let corrected = if settings.experimental_enabled && settings.dictionary_enabled {
+            let entries = crate::dictionary_store::active_entries();
+            if entries.is_empty() {
+                corrected
+            } else {
+                entries.apply(&corrected)
+            }
+        } else {
+            corrected
+        };
+
         let without_fillers = remove_filler_words(
             &corrected,
             &output_language,

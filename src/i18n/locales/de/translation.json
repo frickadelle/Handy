@@ -16,7 +16,8 @@
     "postProcessing": "Nachbearbeitung",
     "history": "Verlauf",
     "debug": "Debug",
-    "about": "Info"
+    "about": "Info",
+    "dictionary": "Wörterbuch"
   },
   "onboarding": {
     "subtitle": "Wähle ein Transkriptionsmodell, um loszulegen",
@@ -407,6 +408,19 @@
           "simplified": "Vereinfacht",
           "traditional": "Traditionell"
         }
+      },
+      "dictionary": {
+        "toggleLabel": "Wörterbuch",
+        "toggleDescription": "Lernt eindeutige Korrekturen deines bekannten Wortschatzes automatisch. Unsichere Vorschläge musst du bestätigen.",
+        "title": "Wörterbucheinträge",
+        "description": "Automatische Korrekturen gelten im passenden Kontext. Bestätigte Korrekturen gelten bei jedem Vorkommen.",
+        "wrongPlaceholder": "Falsch erkannt",
+        "rightPlaceholder": "Richtig",
+        "add": "Hinzufügen",
+        "remove": "{{wrong}} → {{right}} entfernen",
+        "duplicate": "Ein Eintrag für „{{wrong}}“ existiert bereits",
+        "captureLabel": "Aus Änderungen lernen (macOS)",
+        "captureDescription": "Nach dem Einfügen beobachtet Handy kurz den Text in der Nähe. Eindeutige Korrekturen bekannter Begriffe werden automatisch mit Rückgängig-Funktion gelernt; unsichere Vorschläge benötigen deine Bestätigung. Nur Wortpaare und wenige Kontextwörter werden lokal gespeichert."
       }
     },
     "postProcessing": {
@@ -477,7 +491,17 @@
       "retranscribe": "Erneut transkribieren",
       "retranscribeError": "Erneute Transkription fehlgeschlagen. Bitte versuche es erneut.",
       "transcribing": "Transkribiere...",
-      "transcriptionFailed": "Transkription fehlgeschlagen. Du kannst über das Wiederholen-Symbol erneut transkribieren."
+      "transcriptionFailed": "Transkription fehlgeschlagen. Du kannst über das Wiederholen-Symbol erneut transkribieren.",
+      "dictionary": {
+        "editTitle": "Transkription korrigieren",
+        "saveEdit": "Aus Korrektur lernen",
+        "cancelEdit": "Abbrechen",
+        "nothingLearned": "Keine neuen Vorschläge aus dieser Änderung",
+        "added": "Vorgeschlagen: {{wrong}} → {{right}}",
+        "undo": "Ignorieren",
+        "alreadyKnown": "Bereits geprüft oder vorgeschlagen: {{wrong}} → {{right}}",
+        "autoAdded": "Gelernt: {{wrong}} → {{right}}"
+      }
     },
     "debug": {
       "title": "Debug",
@@ -645,6 +669,36 @@
         "label": "Neuerungen anzeigen",
         "description": "Versionshinweise nach Handy-Updates anzeigen"
       }
+    },
+    "dictionary": {
+      "learningGroup": "Lernen",
+      "entriesGroup": "Deine Korrekturen ({{count}})",
+      "search": "Einträge durchsuchen",
+      "empty": "Noch keine Korrekturen. Bringe Handy einen Begriff bei, bestätige einen Vorschlag oder füge einen Eintrag hinzu.",
+      "noMatch": "Keine passenden Einträge",
+      "source": {
+        "manual": "Manuell",
+        "history": "Verlauf",
+        "capture": "Erfasst"
+      },
+      "edit": "Bearbeiten",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "active": "Aktiv",
+      "seen": "{{count}}× gesehen",
+      "addTitle": "Korrektur hinzufügen",
+      "suggestedGroup": "Vorgeschlagen ({{count}})",
+      "suggestedDescription": "Diese Änderungen sind weniger eindeutig. Wähle „Immer ersetzen“ nur, wenn die Korrektur bei jedem Vorkommen gelten soll.",
+      "noSuggestions": "Keine offenen Vorschläge.",
+      "approve": "Immer ersetzen",
+      "ignore": "Ignorieren",
+      "ignoredGroup": "Ignoriert ({{count}})",
+      "ignoredDescription": "Diese Wortpaare bleiben deaktiviert und werden nicht erneut vorgeschlagen. Du kannst weiterhin „Immer ersetzen“ wählen.",
+      "actionError": "Das Wörterbuch konnte nicht aktualisiert werden. Bitte versuche es erneut.",
+      "review": "Prüfen",
+      "automatic": "Automatisch",
+      "automaticHint": "Aus bekanntem Wortschatz gelernt. Gilt nur im passenden Kontext.",
+      "autoUndo": "Rückgängig"
     }
   },
   "footer": {
@@ -708,7 +762,14 @@
   },
   "overlay": {
     "transcribing": "Transkribiere...",
-    "processing": "Verarbeite..."
+    "processing": "Verarbeite...",
+    "correctionQuestion": "{{wrong}} immer durch {{right}} ersetzen?",
+    "correctionNext": "Weiter",
+    "correctionRemaining": "{{count}} weitere",
+    "learned": "Vorgeschlagen: {{wrong}} → {{right}}",
+    "undo": "Ignorieren",
+    "autoLearned": "Gelernt: {{wrong}} → {{right}}",
+    "autoUndo": "Rückgängig"
   },
   "whatsNew": {
     "title": "Neu in Handy v{{version}}"

@@ -16,7 +16,8 @@
     "postProcessing": "पोस्ट प्रोसेस",
     "history": "इतिहास",
     "debug": "डिबग",
-    "about": "के बारे में"
+    "about": "के बारे में",
+    "dictionary": "Dictionary"
   },
   "onboarding": {
     "subtitle": "शुरू करने के लिए, एक ट्रांसक्रिप्शन मॉडल चुनें",
@@ -407,6 +408,19 @@
           "simplified": "सरलीकृत",
           "traditional": "पारंपरिक"
         }
+      },
+      "dictionary": {
+        "toggleLabel": "Dictionary",
+        "toggleDescription": "Learn close matches to your known vocabulary automatically. Review uncertain corrections before they apply.",
+        "title": "Dictionary entries",
+        "description": "Automatic corrections apply in matching context. Corrections you approve apply every time.",
+        "wrongPlaceholder": "Misheard",
+        "rightPlaceholder": "Correct",
+        "add": "Add",
+        "remove": "Remove {{wrong}} → {{right}}",
+        "duplicate": "An entry for \"{{wrong}}\" already exists",
+        "captureLabel": "Learn from edits (macOS)",
+        "captureDescription": "After Handy pastes, it briefly watches nearby text. Clear matches to vocabulary you taught Handy are learned automatically with Undo; uncertain pairs wait for your approval. Only correction pairs and a few context words are stored locally."
       }
     },
     "postProcessing": {
@@ -477,7 +491,17 @@
       "retranscribe": "फिर से ट्रांसक्राइब करें",
       "retranscribeError": "फिर से ट्रांसक्राइब नहीं किया जा सका. कृपया फिर से कोशिश करें.",
       "transcribing": "ट्रांसक्राइब हो रहा है...",
-      "transcriptionFailed": "ट्रांसक्रिप्शन नहीं हो सका. आप रीट्राई आइकन से फिर से ट्रांसक्राइब कर सकते हैं."
+      "transcriptionFailed": "ट्रांसक्रिप्शन नहीं हो सका. आप रीट्राई आइकन से फिर से ट्रांसक्राइब कर सकते हैं.",
+      "dictionary": {
+        "editTitle": "Correct transcription",
+        "saveEdit": "Learn from correction",
+        "cancelEdit": "Cancel",
+        "nothingLearned": "No new suggestions from this edit",
+        "added": "Suggested: {{wrong}} → {{right}}",
+        "undo": "Ignore",
+        "alreadyKnown": "Already reviewed or suggested: {{wrong}} → {{right}}",
+        "autoAdded": "Learned: {{wrong}} → {{right}}"
+      }
     },
     "debug": {
       "title": "डिबग",
@@ -645,6 +669,36 @@
           "details": "Handy का लोकल स्पीच-टू-टेक्स्ट transcribe.cpp और ggml पर आधारित है. Georgi Gerganov और योगदान देने वालों के शानदार काम के लिए धन्यवाद."
         }
       }
+    },
+    "dictionary": {
+      "learningGroup": "Learning",
+      "entriesGroup": "Your corrections ({{count}})",
+      "search": "Search entries",
+      "empty": "No corrections yet. Teach Handy a word, review a suggestion, or add your own.",
+      "noMatch": "No entries match your search",
+      "source": {
+        "manual": "Manual",
+        "history": "History",
+        "capture": "Captured"
+      },
+      "edit": "Edit",
+      "save": "Save",
+      "cancel": "Cancel",
+      "active": "Active",
+      "seen": "seen {{count}}×",
+      "addTitle": "Add a correction",
+      "suggestedGroup": "Suggested ({{count}})",
+      "suggestedDescription": "These edits are less certain. Choose Always replace only if this correction should apply every time.",
+      "noSuggestions": "No suggestions to review.",
+      "approve": "Always replace",
+      "ignore": "Ignore",
+      "ignoredGroup": "Ignored ({{count}})",
+      "ignoredDescription": "These pairs stay off and will not be suggested again. You can still choose Always replace.",
+      "actionError": "Could not update the Dictionary. Please try again.",
+      "review": "Review",
+      "automatic": "Automatic",
+      "automaticHint": "Learned from known vocabulary. Applies only near matching context.",
+      "autoUndo": "Undo"
     }
   },
   "footer": {
@@ -711,7 +765,14 @@
   },
   "overlay": {
     "transcribing": "ट्रांसक्राइब हो रहा है...",
-    "processing": "प्रोसेस हो रहा है..."
+    "processing": "प्रोसेस हो रहा है...",
+    "correctionQuestion": "Always replace {{wrong}} with {{right}}?",
+    "correctionNext": "Next",
+    "correctionRemaining": "{{count}} more",
+    "learned": "Suggested: {{wrong}} → {{right}}",
+    "undo": "Ignore",
+    "autoLearned": "Learned: {{wrong}} → {{right}}",
+    "autoUndo": "Undo"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} शायद 1 शॉर्टकट को ब्लॉक कर रहा है",
