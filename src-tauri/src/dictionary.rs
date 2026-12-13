@@ -325,7 +325,7 @@ fn changed_runs(original: &str, corrected: &str) -> Vec<ChangedRun> {
 /// Common words (ISO stop-word lists, English and German). A correction where every
 /// word on both sides is common is a grammar or style edit, not a misheard
 /// term. Example: "there" -> "their", "we are" -> "we're", "the" -> "The".
-fn is_common_word(word: &str) -> bool {
+pub(crate) fn is_common_word(word: &str) -> bool {
     use std::collections::HashSet;
     use std::sync::OnceLock;
     static COMMON: OnceLock<HashSet<&'static str>> = OnceLock::new();

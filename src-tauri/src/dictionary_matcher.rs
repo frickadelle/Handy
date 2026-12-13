@@ -3,7 +3,8 @@
 //! Automatic rules require nearby context; explicit rules apply everywhere.
 //! No database, phonetics, model calls, or pattern compilation run in `apply`.
 use crate::dictionary::{
-    at_sentence_start, boundaries_ok, render_replacement, DictionaryEntry, FoldedText,
+    at_sentence_start, boundaries_ok, is_common_word, render_replacement, DictionaryEntry,
+    FoldedText,
 };
 use aho_corasick::AhoCorasick;
 use std::collections::BTreeMap;
@@ -68,11 +69,19 @@ fn context_matches(tokens: &[ContextToken], start: usize, end: usize, words: &[S
 }
 
 impl DictionaryMatcher {
-    pub fn new(rules: Vec<DictionaryRule>) -> Result<Self, aho_corasick::BuildError> {
-        let rules: Vec<_> = rules
-            .into_iter()
-            .filter(|rule| !rule.entry.wrong.trim().is_empty())
-            .collect();
+    pub fn new(mut rules: Vec<DictionaryRule>) -> Result<Self, aho_corasick::BuildError> {
+        rules.retain_mut(|rule| {
+            if rule.entry.wrong.trim().is_empty() {
+                return false;
+            }
+            if rule.context_words.is_empty() {
+                return true; // Explicit global rule.
+            }
+            // Older automatic rules may contain only common German words.
+            // Never turn an automatic rule into a global one.
+            rule.context_words.retain(|word| !is_common_word(word));
+            !rule.context_words.is_empty()
+        });
         if rules.is_empty() {
             return Ok(Self::default());
         }
@@ -202,6 +211,22 @@ mod tests {
             matcher.apply("we use CATAPULT for RELEASES"),
             "we use Katapult for RELEASES"
         );
+    }
+
+    #[test]
+    fn old_automatic_rules_must_still_match_a_meaningful_word() {
+        let matcher = DictionaryMatcher::new(vec![
+            rule("Finn", "FINN", &["auch", "leasing"]),
+            rule("Catapult", "Katapult", &["auch"]),
+        ])
+        .unwrap();
+        let other_topic = "Auch Finn spielt Catapult.";
+        assert_eq!(matcher.apply(other_topic), other_topic);
+        assert_eq!(
+            matcher.apply("Finn spielt Catapult."),
+            "Finn spielt Catapult."
+        );
+        assert_eq!(matcher.apply("Finn Leasing"), "FINN Leasing");
     }
 
     #[test]

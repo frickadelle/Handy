@@ -9,7 +9,7 @@
 
 use std::collections::HashSet;
 
-use crate::dictionary::{learn_pairs, DictionaryEntry};
+use crate::dictionary::{is_common_word, learn_pairs, DictionaryEntry};
 
 const MAX_INPUT_BYTES: usize = 32 * 1024;
 const MAX_WHITESPACE_WORDS: usize = 2_048;
@@ -258,13 +258,6 @@ fn unique_occurrence(haystack: &[String], needle: &[String]) -> Option<(usize, u
     found
 }
 
-fn is_common_word(word: &str) -> bool {
-    use std::sync::OnceLock;
-    static COMMON: OnceLock<HashSet<&'static str>> = OnceLock::new();
-    let words = COMMON.get_or_init(|| stop_words::get("en").iter().copied().collect());
-    words.contains(word)
-}
-
 fn nearby_useful_words(
     tokens: &[String],
     start: usize,
@@ -511,6 +504,22 @@ mod tests {
             matcher.apply("We shipped catapult software"),
             "We shipped Katapult software"
         );
+    }
+
+    #[test]
+    fn german_common_words_alone_do_not_enable_automatic_corrections() {
+        let terms = trusted(&["finn"]);
+        let weak = classify_pairs("Das ist auch Finn.", "Das ist auch FINN.", &terms);
+        assert_eq!(weak.len(), 1);
+        assert!(weak[0].context_words.is_empty(), "{weak:?}");
+
+        let strong = classify_pairs(
+            "Das ist auch Finn Leasing.",
+            "Das ist auch FINN Leasing.",
+            &terms,
+        );
+        assert_eq!(strong.len(), 1);
+        assert_eq!(strong[0].context_words, ["leasing"]);
     }
 
     #[test]
